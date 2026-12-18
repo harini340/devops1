@@ -27,3 +27,18 @@
 
 </body>
 </html>
+
+docker pull tikivn/oraclejava:11.0.16-jdk
+docker run -it --rm tikivn/oraclejava:11.0.16-jdk 
+java -version
+
+
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+docker build -t my-docker-app .
+docker run -d -p 8080:80 --name myweb my-docker-app:latest
+
+Docker login
+docker tag my-docker-app <username>/my-docker-app
+  docker push <username>/my-docker-app
